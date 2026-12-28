@@ -21,7 +21,7 @@ Tema visual inspirado no **WinBox** (o utilitário oficial de gerenciamento Mikr
 
 **RouterForge NOC** é uma ferramenta web gratuita que gera scripts `.rsc` prontos para MikroTik com configuração completa de **failover automático** entre até 3 links WAN — sem precisar decorar sintaxe, sem erros de digitação, sem perda de tempo.
 
-Você preenche o formulário. A ferramenta entrega o script. Você cola no terminal. Pronto.
+Você preenche o formulário. A ferramenta entrega o script. Você revisa o script gerado e testa em laboratório antes de aplicar.
 
 ---
 
@@ -118,7 +118,31 @@ mikrotik-failover-generator/
 
 ---
 
-## Contribuindo
+## ⚠️ Aviso antes de aplicar
+
+Antes de aplicar qualquer script gerado, faça backup/export da configuração atual do equipamento e teste em laboratório ou em janela de manutenção. Revise o script linha a linha: ele é um ponto de partida, não uma garantia para o seu cenário.
+
+## O que este projeto prova
+
+Automação da montagem de failover MikroTik (rotas recursivas, NAT, firewall, DHCP e Netwatch) em ferramenta web 100% client-side.
+
+## Como funciona
+
+O formulário no navegador gera o script `.rsc` a partir dos dados dos links WAN e da LAN; nenhum dado sai do navegador (detalhes em "Como usar" e "Estrutura do projeto").
+
+## Evidências
+
+Demo ao vivo no link do topo e screenshots da interface neste README.
+
+## Limitações
+
+O script gerado precisa de revisão e teste no seu cenário; não substitui backup, laboratório nem janela de manutenção.
+
+## Status
+
+Ferramenta publicada e em evolução.
+
+## 🤝 Contribuindo
 
 Encontrou um bug ou quer sugerir uma operadora, interface ou funcionalidade?
 
@@ -137,3 +161,4 @@ Desenvolvido por **Luciano Veiga**
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-lucianoveiga--ti-0077B5?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/lucianoveiga-ti) [![GitHub](https://img.shields.io/badge/GitHub-luciano--veiga-333?style=flat-square&logo=github)](https://github.com/luciano-veiga)
 
 *Network Infrastructure & Cloud Manager 20+ anos em redes, ISP e AWS*
+---Feito por Luciano Veiga, Redes, Cloud e Segurança. Redes inteligentes. Pessoas conectadas.
