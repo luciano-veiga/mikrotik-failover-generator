@@ -19,7 +19,7 @@ Tema visual inspirado no **WinBox** (o utilitário oficial de gerenciamento Mikr
 
 ## O que é?
 
-**RouterForge NOC** é uma ferramenta web gratuita que gera scripts `.rsc` prontos para MikroTik com configuração completa de **failover automático** entre até 3 links WAN — sem precisar decorar sintaxe, sem erros de digitação, sem perda de tempo.
+**RouterForge NOC** é uma ferramenta web gratuita que gera scripts `.rsc` prontos para MikroTik com configuração completa de **failover automático** entre até 3 links WAN — sem precisar decorar sintaxe: gera um script RouterOS para você revisar e testar em laboratório antes de aplicar.
 
 Você preenche o formulário. A ferramenta entrega o script. Você revisa o script gerado e testa em laboratório antes de aplicar.
 
