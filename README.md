@@ -1,164 +1,43 @@
 # ⚡ RouterForge NOC
 
-### Gerador de Configuração MikroTik com Failover Automático
+### Gerador visual de configuração MikroTik com failover automático
 
-[![Live Demo](https://img.shields.io/badge/DEMO-Acessar%20Agora-00e676?style=for-the-badge&logo=github)](https://luciano-veiga.github.io/mikrotik-failover-generator/)
-[![Free](https://img.shields.io/badge/USO-100%25%20Gratuito-00b8d9?style=for-the-badge)](https://luciano-veiga.github.io/mikrotik-failover-generator/)
-[![RouterOS](https://img.shields.io/badge/RouterOS-v7%20Ready-ff6d00?style=for-the-badge)](https://luciano-veiga.github.io/mikrotik-failover-generator/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-lucianoveiga--ti-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/lucianoveiga-ti)
+Demo: https://luciano-veiga.github.io/mikrotik-failover-generator/
 
----
+Clique em uma porta, escolha a função e copie o script RouterOS 7. Seu link caiu. A rede continua.
 
-## Interface
+## O que faz
 
-Tema visual inspirado no **WinBox** (o utilitário oficial de gerenciamento MikroTik): barra de título, menu, árvore de navegação lateral e painéis no estilo clássico do Windows/RouterOS.
+- Modelos de roteador com painel desenhado: RB 5 portas, RB760iGS, RB4011, CCR2004 e genérico 10 portas
+- Até 3 links WAN com failover recursivo por ping
+- PPPoE, DHCP ou IP fixo por link, com VLAN opcional
+- Presets de monitoramento: Cloudflare, Google, Quad9, OpenDNS ou personalizado
+- Simulador de queda de link
+- Bridge LAN com várias portas, DHCP calculado e lista de endereços da LAN
+- NAT, firewall, FastTrack, Netwatch e hardening opcional
+- QoS na LAN, por link WAN ou nos dois
+- Fuso horário escolhível e NTP brasileiro
+- Foto real opcional do roteador com marcação de portas
+- Download do script em `.rsc` ou `.txt`
 
-![RouterForge NOC - Tema WinBox](docs/screenshot-winbox-theme.png)
-
----
-
-## O que é?
-
-**RouterForge NOC** é uma ferramenta web gratuita que gera scripts `.rsc` prontos para MikroTik com configuração completa de **failover automático** entre até 3 links WAN — sem precisar decorar sintaxe: gera um script RouterOS para você revisar e testar em laboratório antes de aplicar.
-
-Você preenche o formulário. A ferramenta entrega o script. Você revisa o script gerado e testa em laboratório antes de aplicar.
-
----
-
-## Demo ao vivo
-
-> Acesse diretamente pelo navegador, sem instalar nada: **[https://luciano-veiga.github.io/mikrotik-failover-generator/](https://luciano-veiga.github.io/mikrotik-failover-generator/)**
-
----
-
-## O que a ferramenta gera?
-
-Ao clicar em **Gerar Configuração**, o script `.rsc` produzido inclui:
-
-- Address-list da rede LAN
-- VLANs (se configuradas)
-- Clientes PPPoE, DHCP ou IP Fixo por link
-- Rotas recursivas com `check-gateway=ping` e distâncias automáticas (1, 2, 3)
-- NAT Masquerade para todos os links WAN
-- Regras de Firewall Filter com FastTrack
-- DHCP Server com pool calculado automaticamente
-- Netwatch com scripts de log para cada link
-- QoS (Simple Queue) opcional por link
-- Hardening básico: desabilita FTP, Telnet, SSH, WWW, API
-- NTP com servidores brasileiros (`a.ntp.br`, `b.ntp.br`)
-- Identity e timezone configurados (`America/Sao_Paulo`)
-
----
-
-## Funcionalidades do formulário
-
-| Recurso             | Detalhe                                                               |
-| ------------------- | --------------------------------------------------------------------- |
-| Interface WAN       | Dropdown com Ethernet, SFP, Wireless, LTE, Bridge + campo livre       |
-| Tipo de conexão     | PPPoE, DHCP Client ou IP Fixo (Static)                                |
-| VLAN por link       | ID 1-4094, criada automaticamente sobre a interface                   |
-| IP de Monitoramento | Cloudflare, Google, Quad9, OpenDNS ou IP personalizado                |
-| Operadora           | Campo de texto livre — digite o nome de qualquer operadora            |
-| Backup-2            | Terceiro link opcional, adicionado dinamicamente                      |
-| LAN                 | Rede CIDR com gateway e pool DHCP calculados automaticamente          |
-| QoS                 | Simple Queue com download e upload separados                          |
-| Download            | Exporta `.rsc` (importável direto no RouterOS) ou `.txt`              |
-
----
+Tudo roda no navegador. Nenhum dado é enviado para servidor.
 
 ## Como usar
 
-**1.** Acesse a ferramenta pelo link da demo acima
+1. Escolha o modelo do roteador.
+2. Clique em cada porta e defina WAN 1, WAN 2, WAN 3, LAN ou sem uso.
+3. Preencha tipo de conexão, monitoramento e operadora.
+4. Confira o script gerado, copie ou baixe o `.rsc`.
+5. Teste em bancada, em roteador sem configuração padrão, antes de aplicar.
 
-**2.** Preencha os dados de cada link WAN (Principal obrigatório, Backup-1 obrigatório, Backup-2 opcional)
-
-**3.** Configure a rede LAN e, se quiser, habilite o QoS
-
-**4.** Clique em **Gerar Configuração**
-
-**5.** Faça o download do `.rsc` e importe no MikroTik:
-
-```
-# Via terminal Winbox / SSH
-/import file-name=nome-do-arquivo.rsc
-```
-
----
-
-## Estrutura do repositório
-
-```
-mikrotik-failover-generator/
-├── index.html       # Aplicação completa (single file, sem dependências externas)
-├── docs/
-│   └── screenshot-winbox-theme.png
-└── README.md        # Este arquivo
-```
-> Toda a lógica roda no navegador. Nenhum dado é enviado para servidor.
-> Zero dependências de backend. Zero cookies. Zero rastreamento.
-
----
-
-## Tecnologias
-
-- HTML5 + CSS3 puro (sem frameworks)
-- JavaScript vanilla
-- Fontes do sistema (Segoe UI / Tahoma) — sem dependências externas de fontes
-- Visual inspirado no WinBox, o utilitário oficial de gerenciamento MikroTik
-
----
+> Faça backup/export antes de aplicar qualquer script. Revise linha a linha e teste em laboratório ou janela de manutenção.
 
 ## Compatibilidade
 
-| RouterOS          | Suporte                            |
-| ----------------- | ---------------------------------- |
-| v7.x              | Completo                           |
-| v6.49 (long-term) | Compatível na maioria dos comandos |
-| v6 < 6.49         | Não garantido                      |
+RouterOS 7.x. Versões 6 podem exigir ajustes.
 
----
+## Versão anterior
 
-## ⚠️ Aviso antes de aplicar
+A versão original tema WinBox foi arquivada em repositório privado do autor.
 
-Antes de aplicar qualquer script gerado, faça backup/export da configuração atual do equipamento e teste em laboratório ou em janela de manutenção. Revise o script linha a linha: ele é um ponto de partida, não uma garantia para o seu cenário.
-
-## O que este projeto prova
-
-Automação da montagem de failover MikroTik (rotas recursivas, NAT, firewall, DHCP e Netwatch) em ferramenta web 100% client-side.
-
-## Como funciona
-
-O formulário no navegador gera o script `.rsc` a partir dos dados dos links WAN e da LAN; nenhum dado sai do navegador (detalhes em "Como usar" e "Estrutura do projeto").
-
-## Evidências
-
-Demo ao vivo no link do topo e screenshots da interface neste README.
-
-## Limitações
-
-O script gerado precisa de revisão e teste no seu cenário; não substitui backup, laboratório nem janela de manutenção.
-
-## Status
-
-Ferramenta publicada e em evolução.
-
-## 🤝 Contribuindo
-
-Encontrou um bug ou quer sugerir uma operadora, interface ou funcionalidade?
-
-Abra uma [Issue](https://github.com/luciano-veiga/mikrotik-failover-generator/issues) ou envie um [Pull Request](https://github.com/luciano-veiga/mikrotik-failover-generator/pulls). Toda contribuição é bem-vinda.
-
----
-
-## Licença
-
-Este projeto é **gratuito e de uso livre**. Pode usar, copiar, modificar e distribuir à vontade — créditos são sempre apreciados, mas não obrigatórios.
-
----
-
-Desenvolvido por **Luciano Veiga**
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-lucianoveiga--ti-0077B5?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/lucianoveiga-ti) [![GitHub](https://img.shields.io/badge/GitHub-luciano--veiga-333?style=flat-square&logo=github)](https://github.com/luciano-veiga)
-
-*Network Infrastructure & Cloud Manager 20+ anos em redes, ISP e AWS*
----Feito por Luciano Veiga, Redes, Cloud e Segurança. Redes inteligentes. Pessoas conectadas.
+Desenvolvido por **Luciano Veiga**. Redes inteligentes. Pessoas conectadas.
